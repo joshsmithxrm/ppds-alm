@@ -84,7 +84,7 @@ jobs:
           "file=$env:OUTPUT_PATH" >> $env:GITHUB_OUTPUT
 
       - name: Upload registrations artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: plugin-registrations
           path: ${{ inputs.output-path }}
