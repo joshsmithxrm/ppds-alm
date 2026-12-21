@@ -220,20 +220,32 @@ pac solution list
 
 ### PPDS CLI
 
-The CLI reads these four environment variables to sign in as the application.
-In PowerShell 7, enter the client secret at the masked prompt. In CI, set
-`PPDS_CLIENT_SECRET` from your secret store.
+In PowerShell 7, install the CLI and create a profile for the service principal.
+Use an unused profile name, the target environment URL, and the client and tenant
+IDs from the app registration. Enter the client secret at the masked prompt.
+This keeps the value out of shell history. The value is still visible in the
+process arguments while `ppds auth create` runs.
 
 ```powershell
 dotnet tool install --global PPDS.Cli
 
-$env:PPDS_CLIENT_ID = "<client-id>"
-$env:PPDS_TENANT_ID = "<tenant-id>"
-$env:PPDS_ENVIRONMENT_URL = "https://yourorg.crm.dynamics.com"
-$env:PPDS_CLIENT_SECRET = Read-Host "Client secret" -MaskInput
+$profileName = "plugin-auth-check"
+$clientSecret = Read-Host "Client secret" -MaskInput
+ppds auth create --name $profileName --environment "https://yourorg.crm.dynamics.com" `
+  --applicationId "<client-id>" --clientSecret $clientSecret --tenant "<tenant-id>"
+```
 
-# Verify access by listing registered plugins
-ppds plugins list
+After profile creation succeeds, list the registered plugins with that profile
+to verify the service principal can read them in the target environment.
+
+```powershell
+ppds plugins list --profile $profileName
+```
+
+If you created the profile only for this check, delete it afterward.
+
+```powershell
+ppds auth delete --name $profileName
 ```
 
 ## Multi-Environment Configuration
