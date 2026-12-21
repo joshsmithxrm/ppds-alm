@@ -76,7 +76,7 @@ on:
         type: string
         default: ''
       deploy-ppds-plugins:
-        description: 'Deploy plugins using PPDS.Tools after solution import (NOT IMPLEMENTED)'
+        description: 'Plugin deployment after import is not implemented. Use plugin-deploy.yml.'
         required: false
         type: boolean
         default: false
@@ -448,11 +448,11 @@ jobs:
           client-id: ${{ secrets.target-client-id }}
           client-secret: ${{ secrets.target-client-secret }}
 
-      - name: Deploy plugins with PPDS.Tools
+      - name: Report unsupported plugin deployment
         if: inputs.deploy-ppds-plugins
         run: |
-          echo "::error::PPDS plugin deployment not yet implemented in this workflow"
-          echo "This feature requires PPDS.Tools installation and configuration"
+          echo "::error::Plugin deployment is not implemented in solution-promote.yml."
+          echo "Use plugin-deploy.yml to deploy plugins after solution import."
           exit 1
 
   summary:

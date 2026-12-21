@@ -218,21 +218,22 @@ pac auth create \
 pac solution list
 ```
 
-### PowerShell (PPDS.Tools)
+### PPDS CLI
+
+The CLI reads these four environment variables to sign in as the application.
+In PowerShell 7, enter the client secret at the masked prompt. In CI, set
+`PPDS_CLIENT_SECRET` from your secret store.
 
 ```powershell
-# Install module
-Install-Module PPDS.Tools -Force
+dotnet tool install --global PPDS.Cli
 
-# Connect
-Connect-DataverseEnvironment `
-  -EnvironmentUrl "https://myorg.crm.dynamics.com" `
-  -TenantId "<tenant-id>" `
-  -ClientId "<client-id>" `
-  -ClientSecret "<client-secret>"
+$env:PPDS_CLIENT_ID = "<client-id>"
+$env:PPDS_TENANT_ID = "<tenant-id>"
+$env:PPDS_ENVIRONMENT_URL = "https://yourorg.crm.dynamics.com"
+$env:PPDS_CLIENT_SECRET = Read-Host "Client secret" -MaskInput
 
-# Test connection
-Get-DataversePluginAssembly | Select-Object Name -First 5
+# Verify access by listing registered plugins
+ppds plugins list
 ```
 
 ## Multi-Environment Configuration
