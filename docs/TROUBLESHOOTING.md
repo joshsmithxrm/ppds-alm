@@ -338,7 +338,7 @@ When reporting issues, include:
 ### Support Channels
 
 - **GitHub Issues:** [ppds-alm Issues](https://github.com/joshsmithxrm/ppds-alm/issues)
-- **PPDS.Tools Issues:** [ppds-tools Issues](https://github.com/joshsmithxrm/ppds-tools/issues)
+- **PPDS CLI:** [Report a CLI issue](https://github.com/joshsmithxrm/power-platform-developer-suite/issues)
 - **Documentation:** Check the docs folder for detailed guides
 
 ### FAQ
@@ -346,8 +346,8 @@ When reporting issues, include:
 **Q: Can I use these templates with on-premises Dataverse?**
 A: These templates are designed for Dataverse Online. On-premises would require authentication changes.
 
-**Q: Do I need PPDS.Tools module?**
-A: Only for plugin operations (`plugin-deploy.yml`, `plugin-extract.yml`). Solution operations use PAC CLI.
+**Q: Do I need to install the PPDS CLI before running the plugin workflows?**
+A: No. `plugin-deploy.yml` and `plugin-extract.yml` install the PPDS CLI themselves.
 
 **Q: Can I customize the workflows?**
 A: Yes! Use composite actions directly for full customization, or fork the repository.

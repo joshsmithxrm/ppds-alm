@@ -218,21 +218,34 @@ pac auth create \
 pac solution list
 ```
 
-### PowerShell (PPDS.Tools)
+### PPDS CLI
+
+In PowerShell 7, install the CLI and create a profile for the service principal.
+Use an unused profile name, the target environment URL, and the client and tenant
+IDs from the app registration. Enter the client secret at the masked prompt.
+This keeps the value out of shell history. The value is still visible in the
+process arguments while `ppds auth create` runs.
 
 ```powershell
-# Install module
-Install-Module PPDS.Tools -Force
+dotnet tool install --global PPDS.Cli
 
-# Connect
-Connect-DataverseEnvironment `
-  -EnvironmentUrl "https://myorg.crm.dynamics.com" `
-  -TenantId "<tenant-id>" `
-  -ClientId "<client-id>" `
-  -ClientSecret "<client-secret>"
+$profileName = "plugin-auth-check"
+$clientSecret = Read-Host "Client secret" -MaskInput
+ppds auth create --name $profileName --environment "https://yourorg.crm.dynamics.com" `
+  --applicationId "<client-id>" --clientSecret $clientSecret --tenant "<tenant-id>"
+```
 
-# Test connection
-Get-DataversePluginAssembly | Select-Object Name -First 5
+After profile creation succeeds, list the registered plugins with that profile
+to verify the service principal can read them in the target environment.
+
+```powershell
+ppds plugins list --profile $profileName
+```
+
+If you created the profile only for this check, delete it afterward.
+
+```powershell
+ppds auth delete --name $profileName
 ```
 
 ## Multi-Environment Configuration

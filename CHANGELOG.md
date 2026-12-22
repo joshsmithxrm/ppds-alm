@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Update plugin authentication and support guidance for the PPDS CLI and point solution promotion users to `plugin-deploy.yml` for plugin deployment.
+
 ## [1.0.1] - 2026-10-30
 
 ### Fixed
